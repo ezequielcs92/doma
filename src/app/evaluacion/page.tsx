@@ -121,6 +121,9 @@ const testimonials = [
   },
 ]
 
+const PRICE_ANSWER =
+  'Depende de cada caso. Por eso primero hacemos la evaluación: con eso definimos qué necesitás y te informamos el valor.'
+
 const faqs = [
   {
     question: '¿La evaluación tiene costo?',
@@ -142,8 +145,7 @@ const faqs = [
   },
   {
     question: '¿Cuánto cuesta el tratamiento?',
-    answer:
-      'Depende de cada caso. Por eso primero hacemos la evaluación: con eso definimos qué necesitás y te informamos el valor.',
+    answer: PRICE_ANSWER,
   },
   {
     question: '¿Qué pasa después de enviar el formulario?',
@@ -162,6 +164,7 @@ export default async function EvaluacionPage({ searchParams }: Props) {
   const orderedDoctors = selected
     ? [...doctors].sort((a, b) => Number(b.slug === selected.doctor) - Number(a.slug === selected.doctor))
     : doctors
+  const treatingDoctor = selected ? doctors.find((doctor) => doctor.slug === selected.doctor) : undefined
 
   return (
     <div className="pb-24 lg:pb-0">
@@ -198,7 +201,8 @@ export default async function EvaluacionPage({ searchParams }: Props) {
         </div>
       </header>
 
-      <main>
+      {/* Clip the off-screen start of side animations, which widens the mobile viewport */}
+      <main className="overflow-x-clip">
         {/* Hero + form */}
         <section className="relative overflow-hidden bg-doma-dark">
           <div className="absolute inset-0">
@@ -215,8 +219,19 @@ export default async function EvaluacionPage({ searchParams }: Props) {
               </span>
               </AnimatedSection>
               <AnimatedSection delay={0.1}>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight">
-                {selected ? (
+              <h1
+                className={
+                  selected?.headline
+                    ? 'text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.1] tracking-tight'
+                    : 'text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight'
+                }
+              >
+                {selected?.headline ? (
+                  <>
+                    {selected.headline.lead}{' '}
+                    <span className="text-doma-accent">{selected.headline.accent}</span>
+                  </>
+                ) : selected ? (
                   <>
                     {selected.name}:{' '}
                     <span className="text-doma-accent">resultados naturales, pensados para vos.</span>
@@ -237,10 +252,43 @@ export default async function EvaluacionPage({ searchParams }: Props) {
               </p>
               </AnimatedSection>
               {/* Mobile: the form sits below the fold, so give the first screen a direct way to it */}
-              <a href="#formulario" className="btn-primary lg:hidden">
-                Solicitar evaluación gratuita
-                <ArrowRight className="w-5 h-5" />
-              </a>
+              <div className="flex flex-col items-start gap-3 lg:hidden">
+                <a href="#formulario" className="btn-primary w-full sm:w-auto">
+                  Solicitar evaluación gratuita
+                  <ArrowRight className="w-5 h-5" />
+                </a>
+                <WhatsAppButton
+                  message={whatsappMessage}
+                  className="w-full sm:w-auto rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white"
+                >
+                  Consultar por WhatsApp
+                </WhatsAppButton>
+              </div>
+              {/* Ad searches ask about price and doctor, so answer both on the first screen */}
+              {treatingDoctor && (
+                <div className="max-w-lg space-y-5 rounded-2xl border border-white/15 bg-doma-dark/80 p-5">
+                  <p className="text-sm leading-relaxed text-white/75">
+                    <strong className="block text-base text-white">¿Cuánto cuesta?</strong>
+                    {PRICE_ANSWER}
+                  </p>
+                  <div className="flex items-center gap-4 border-t border-white/15 pt-5">
+                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full">
+                      <Image
+                        src={treatingDoctor.image}
+                        alt={treatingDoctor.name}
+                        width={160}
+                        height={160}
+                        className="h-full w-full origin-[50%_15%] scale-[1.8] object-cover object-top"
+                      />
+                    </div>
+                    <p className="text-sm leading-snug text-white/75">
+                      <strong className="block text-base text-white">{treatingDoctor.name}</strong>
+                      <span className="block">{treatingDoctor.specialty}</span>
+                      <span className="block">{treatingDoctor.matricula}</span>
+                    </p>
+                  </div>
+                </div>
+              )}
               <ul className="space-y-3">
                 {(selected
                   ? selected.highlights

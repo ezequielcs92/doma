@@ -10,6 +10,9 @@ export type LandingTreatment = {
   highlights: string[]
   // Slug of the doctor who performs it (shown first on the landing).
   doctor: 'pablo-vega' | 'majo-arauz'
+  // Search-matching H1 for the prioritized ad groups: `lead` in white,
+  // `accent` highlighted. Without it the landing uses the generic headline.
+  headline?: { lead: string; accent: string }
 }
 
 export const LANDING_TREATMENTS: LandingTreatment[] = [
@@ -57,6 +60,7 @@ export const LANDING_TREATMENTS: LandingTreatment[] = [
       'Procedimientos para mejorar la forma, el tamaño, el volumen y la armonía de las mamas, adaptados a cada paciente.',
     highlights: ['Aumento mamario', 'Mastopexia', 'Recambio de implantes'],
     doctor: 'pablo-vega',
+    headline: { lead: 'Cirugía mamaria en Belgrano:', accent: 'aumento, mastopexia y recambio de implantes' },
   },
   {
     slug: 'cirugia-glutea',
@@ -75,6 +79,7 @@ export const LANDING_TREATMENTS: LandingTreatment[] = [
       'Procedimientos para rejuvenecer y armonizar el rostro, mejorando la apariencia sin perder naturalidad.',
     highlights: ['Blefaroplastia', 'Lifting facial', 'Lifting de cejas'],
     doctor: 'majo-arauz',
+    headline: { lead: 'Blefaroplastia y lifting facial', accent: 'en Belgrano' },
   },
   {
     slug: 'medicina-estetica',
@@ -84,6 +89,7 @@ export const LANDING_TREATMENTS: LandingTreatment[] = [
       'Tratamientos no quirúrgicos para mejorar la calidad de la piel, prevenir el envejecimiento y realzar la armonía facial.',
     highlights: ['Ácido hialurónico', 'Toxina botulínica', 'Bioestimuladores'],
     doctor: 'majo-arauz',
+    headline: { lead: 'Medicina estética en Belgrano:', accent: 'ácido hialurónico y bioestimuladores' },
   },
 ]
 
